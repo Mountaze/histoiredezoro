@@ -1,0 +1,116 @@
+/* =============================================
+   LES ÉPÉISTES — Web Comic | style.css
+   ============================================= */
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Comic Neue',cursive;background:#f0ece3;color:#111;min-height:100vh}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:radial-gradient(#0002 1px,transparent 1px);background-size:22px 22px}
+
+/* HEADER */
+header{position:sticky;top:0;z-index:200;background:#111;border-bottom:3px solid #ffd84d;
+  display:flex;align-items:center;justify-content:space-between;padding:0 20px;height:54px}
+.logo{font-family:'Bangers',cursive;font-size:26px;letter-spacing:3px;color:#ffd84d;
+  text-decoration:none;display:inline-block}
+.logo span{color:#d62828}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+.nb{font-family:'Bangers',cursive;font-size:14px;letter-spacing:1px;background:transparent;
+  border:2px solid rgba(255,255,255,.15);color:rgba(255,255,255,.5);
+  padding:4px 10px;border-radius:3px;cursor:pointer;transition:.12s all;
+  text-decoration:none;display:inline-block}
+.nb:hover,.nb.on{background:#ffd84d;border-color:#ffd84d;color:#111}
+
+/* ACCUEIL */
+#home-inner{max-width:860px;margin:0 auto;padding:44px 20px 60px;position:relative;z-index:1}
+.hero{text-align:center;margin-bottom:44px}
+.hero h1{font-family:'Bangers',cursive;font-size:clamp(44px,9vw,84px);letter-spacing:5px;
+  line-height:1;color:#d62828;-webkit-text-stroke:2px #111;text-shadow:5px 5px 0 #111}
+.hero p{font-size:14px;font-weight:700;color:#666;margin-top:10px;letter-spacing:1px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:560px){.cards{grid-template-columns:1fr 1fr}}
+.card{background:#fff;border:3px solid #111;box-shadow:4px 4px 0 #111;cursor:pointer;
+  overflow:hidden;transition:.12s transform,.12s box-shadow;text-decoration:none;display:block;color:inherit}
+.card:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #111}
+.card-icon{height:100px;display:flex;align-items:center;justify-content:center;
+  font-size:52px;border-bottom:3px solid #111}
+.card-body{padding:11px 13px}
+.c-ep{font-size:10px;font-weight:700;letter-spacing:3px;color:#999;text-transform:uppercase}
+.c-title{font-family:'Bangers',cursive;font-size:21px;letter-spacing:1px;line-height:1.1;margin-top:2px}
+.c-sub{font-size:11px;color:#bbb;font-weight:700;margin-top:3px}
+.c-btn{display:block;width:100%;margin-top:9px;padding:7px;background:#111;
+  color:#ffd84d;font-family:'Bangers',cursive;font-size:15px;letter-spacing:2px;
+  border:none;cursor:pointer;transition:.12s}
+.c-btn:hover{background:#d62828}
+
+/* COMIC */
+.cv{max-width:940px;margin:0 auto;padding:26px 18px 48px;position:relative;z-index:1}
+.ep-bar{display:flex;align-items:baseline;gap:12px;margin-bottom:20px;
+  padding-bottom:12px;border-bottom:3px solid #111}
+.ep-tag{font-family:'Bangers',cursive;font-size:11px;letter-spacing:3px;
+  background:#d62828;color:#fff;padding:3px 8px;white-space:nowrap}
+.ep-title{font-family:'Bangers',cursive;font-size:30px;letter-spacing:2px;line-height:1}
+.ep-n{margin-left:auto;font-size:11px;font-weight:700;color:#bbb;white-space:nowrap}
+
+/* GRID */
+.grid{display:grid;border:3px solid #111}
+.p{border:3px solid #111;background:#fff;position:relative;overflow:hidden;margin:-1.5px}
+.p img{width:100%;height:100%;object-fit:cover;display:block}
+.s2c{grid-column:span 2}.s3c{grid-column:span 3}.s2r{grid-row:span 2}
+
+/* PLACEHOLDER */
+.ph{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:6px;padding:10px;text-align:center;
+  background:repeating-linear-gradient(-45deg,#f5f2ea,#f5f2ea 8px,#ece8de 8px,#ece8de 16px)}
+.ph-n{font-family:'Bangers',cursive;font-size:36px;letter-spacing:2px;color:rgba(0,0,0,.15)}
+.ph-txt{font-size:11px;font-weight:700;color:rgba(0,0,0,.3);line-height:1.35}
+
+/* CAPTIONS */
+.cap{position:absolute;left:0;right:0;z-index:5;padding:5px 10px;
+  font-size:12px;font-weight:700;line-height:1.3}
+.cap.top{top:0;background:#ffd84d;border-bottom:2px solid #111}
+.cap.bot{bottom:0;background:#ffd84d;border-top:2px solid #111}
+.cap.blue{background:#b8d8ff}
+.cap.red{background:#ffb3b3}
+.cap.dark{background:#111;color:#ffd84d;font-family:'Bangers',cursive;
+  font-size:18px;letter-spacing:3px;text-align:center}
+
+/* SPEECH */
+.sp{position:absolute;z-index:6;background:#fff;border:2.5px solid #111;
+  border-radius:50%;padding:8px 11px;font-size:11px;font-weight:700;
+  text-align:center;line-height:1.3;min-width:64px}
+.sp::after{content:'';position:absolute;border:solid;border-color:#fff transparent transparent;
+  border-width:10px 8px 0;bottom:-9px;left:50%;transform:translateX(-50%)}
+.sp::before{content:'';position:absolute;border:solid;border-color:#111 transparent transparent;
+  border-width:12px 10px 0;bottom:-12px;left:50%;transform:translateX(-50%)}
+.sp.tl{top:8px;left:-4px}.sp.tr{top:8px;right:-4px}
+.sp.bl{bottom:24px;left:6px}.sp.br{bottom:24px;right:6px}
+
+/* THOUGHT */
+.th{position:absolute;z-index:6;background:#fff;border:2.5px solid #111;
+  border-radius:40%;padding:7px 11px;font-size:11px;font-weight:700;
+  font-style:italic;text-align:center;line-height:1.3}
+.th::after{content:'· · ·';position:absolute;bottom:-16px;left:50%;
+  transform:translateX(-50%);font-size:10px;letter-spacing:2px;font-style:normal}
+.th.tr{top:8px;right:8px}.th.tl{top:8px;left:8px}
+
+/* SFX */
+.sfx{position:absolute;z-index:6;font-family:'Bangers',cursive;pointer-events:none}
+.sfx.r{font-size:40px;color:#d62828;-webkit-text-stroke:2px #111;text-shadow:3px 3px 0 #111}
+.sfx.b{font-size:36px;color:#1d4e89;-webkit-text-stroke:2px #111;text-shadow:2px 2px 0 #111}
+.sfx.y{font-size:38px;color:#ffd84d;-webkit-text-stroke:2px #111;text-shadow:3px 3px 0 #111}
+.sfx.c{top:50%;left:50%;transform:translate(-50%,-50%) rotate(-6deg)}
+.sfx.bl-pos{bottom:28px;left:6px;transform:rotate(-4deg)}
+.sfx.tl-pos{top:6px;left:6px;transform:rotate(-4deg)}
+
+/* CONTROLS */
+.ctrl{display:flex;align-items:center;justify-content:space-between;margin-top:20px}
+.cbtn{font-family:'Bangers',cursive;font-size:18px;letter-spacing:2px;
+  background:#111;color:#ffd84d;border:none;padding:8px 22px;
+  cursor:pointer;box-shadow:4px 4px 0 #111;transition:.12s all;text-decoration:none;display:inline-block}
+.cbtn:hover{background:#d62828;transform:translate(-2px,-2px);box-shadow:6px 6px 0 #111}
+.cbtn:disabled{opacity:.3;cursor:default;transform:none !important;box-shadow:4px 4px 0 #111 !important}
+
+/* FOOTER */
+footer{background:#111;color:rgba(255,255,255,.35);text-align:center;padding:14px;
+  font-size:11px;letter-spacing:2px;border-top:3px solid #d62828;position:relative;z-index:1}
+footer a{color:#ffd84d;text-decoration:none}
